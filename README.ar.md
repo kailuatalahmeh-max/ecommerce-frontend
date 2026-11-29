@@ -2,6 +2,10 @@
 
 [English](README.md) | **العربية**
 
+🔗 **تجربة مباشرة:** [ecommerce-frontend-chi-flax.vercel.app](https://ecommerce-frontend-chi-flax.vercel.app)
+
+> استضافة مجانية: أول زيارة قد تأخذ حوالي دقيقة حتى يستيقظ السيرفر.
+
 واجهة المتجر الإلكتروني، مبنية باستخدام **React** و **Vite**، وتتواصل مع [الـ Backend API](https://github.com/kailuatalahmeh-max/ecommerce-api/blob/main/README.ar.md).
 
 أهم المميزات:

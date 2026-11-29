@@ -2,6 +2,10 @@
 
 **English** | [العربية](README.ar.md)
 
+🔗 **Live demo:** [ecommerce-frontend-chi-flax.vercel.app](https://ecommerce-frontend-chi-flax.vercel.app)
+
+> Free hosting: the first visit can take about 1 minute while the server wakes up.
+
 The frontend for the online store, built with **React** and **Vite**. It talks to the [backend API](https://github.com/kailuatalahmeh-max/ecommerce-api/blob/main/README.md).
 
 Main features:
