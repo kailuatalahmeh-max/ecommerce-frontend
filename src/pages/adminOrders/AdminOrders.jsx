@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import styles from "./AdminOrders.module.css";
 import { useEffect } from "react";
-import { useAdminStore } from "../../context/useAdminStore";
+import { useAdminStore } from "../../store/useAdminStore";
 import { getDateLocale } from "../../i18n";
 import { formatPrice } from "../../utils/formatPrice";
 

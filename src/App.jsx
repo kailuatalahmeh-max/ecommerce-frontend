@@ -2,15 +2,15 @@ import "./App.css";
 import { useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
-import { useCartStore } from "./context/useCartStore";
+import { useCartStore } from "./store/useCartStore";
 import Home from "./pages/home/Home";
 import AddItemData from "./pages/addItemData/AddItemData";
-import ViewItemDetails from "./pages/ItemDetails/ViewItemDetails";
+import ItemDetails from "./pages/itemDetails/ItemDetails";
 import AdminController from "./pages/adminController/AdminController";
-import NotFound from "./pages/NotFoundPage/NotFound";
+import NotFound from "./pages/notFound/NotFound";
 import AdminManagement from "./pages/adminManagement/AdminManagement";
 import NewAdminLogIn from "./pages/newAdminLogIn/NewAdminLogIn";
-import { SuperAdminManagement } from "./pages/superAdminManagement/SuperAdminManagement";
+import SuperAdminManagement from "./pages/superAdminManagement/SuperAdminManagement";
 import MyOrders from "./pages/myOrders/MyOrders";
 import AdminOrders from "./pages/adminOrders/AdminOrders";
 import AdminAnalytics from "./pages/adminAnalytics/AdminAnalytics";
@@ -48,7 +48,7 @@ function App() {
       />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/itemDetails/:id" element={<ViewItemDetails />} />
+        <Route path="/itemDetails/:id" element={<ItemDetails />} />
         <Route path="/admin/logIn" element={<NewAdminLogIn />} />
         <Route path="/my-orders" element={<MyOrders />} />
 

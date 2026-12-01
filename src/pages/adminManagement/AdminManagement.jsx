@@ -2,7 +2,7 @@ import { useState } from "react";
 import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import styles from "./AdminManagement.module.css";
-import { useAdminStore } from "../../context/useAdminStore";
+import { useAdminStore } from "../../store/useAdminStore";
 
 export default function AdminManagement() {
   const { t } = useTranslation();

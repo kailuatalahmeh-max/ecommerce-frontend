@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styles from "./CompleteOrder.module.css";
-import { useOrderStore } from "../../context/useOrderStore";
+import { useOrderStore } from "../../store/useOrderStore";
 import { ItemContext } from "../../context/ItemContext";
 import { COUNTRY_CODES, REGIONS } from "../../utils/constants";
 import { formatPrice } from "../../utils/formatPrice";

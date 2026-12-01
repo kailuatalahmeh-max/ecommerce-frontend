@@ -6,8 +6,8 @@ import { ItemContext } from "../../context/ItemContext";
 import AdminItemCard from "../../components/adminItemCard/AdminItemCard";
 import axios from "axios";
 import EditItemData from "../../components/editItemData/EditItemData";
-import { useAuthStore } from "../../context/useAuthStore";
-import { useAdminStore } from "../../context/useAdminStore";
+import { useAuthStore } from "../../store/useAuthStore";
+import { useAdminStore } from "../../store/useAdminStore";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 

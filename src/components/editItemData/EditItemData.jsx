@@ -1,11 +1,14 @@
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
-import { useAuthStore } from "../../context/useAuthStore";
-import { useAdminStore } from "../../context/useAdminStore";
-import { confirmDialog } from "../../context/useConfirmStore";
+import { useAuthStore } from "../../store/useAuthStore";
+import { useAdminStore } from "../../store/useAdminStore";
+import { confirmDialog } from "../../store/useConfirmStore";
 import styles from "./EditItemData.module.css";
 import { useContext, useState } from "react";
+import { validateItem, hasErrors } from "../../validation/itemValidation";
 import { ItemContext } from "../../context/ItemContext";
+import ImageUploadButton from "../imageUploadButton/ImageUploadButton";
+import ImagePreview from "../imagePreview/ImagePreview";
 
 import { cleanUrl } from "../../utils/urlHelpers";
 import { MAX_IMAGES_PER_ITEM } from "../../utils/constants";
@@ -34,6 +37,8 @@ export default function EditItemData({ onClose, item }) {
 
   // بناء الحالة من العنصر القادم
   const [itemEditing, setItemEditing] = useState(() => getInitialState(item));
+  const errors = validateItem(itemEditing);
+  const isInvalid = hasErrors(errors);
 
   function handleAddImageField() {
     if (itemEditing.images.length >= MAX_IMAGES_PER_ITEM) {
@@ -77,10 +82,8 @@ export default function EditItemData({ onClose, item }) {
       .map((img) => ({ imageURL: cleanUrl(img.imageURL) }))
       .filter((img) => img.imageURL.length > 0);
 
-    if (cleanedImages.length === 0) {
-      toast.error(t("itemForm.atLeastOneImage"));
-      return;
-    }
+    // حماية إضافية: الزر معطّل أصلاً، بس احتياطاً
+    if (isInvalid) return;
 
     const finalItemEditing = {
       ...itemEditing,
@@ -101,17 +104,6 @@ export default function EditItemData({ onClose, item }) {
         }),
     });
   }
-
-  const price = Number(itemEditing.itemPrice);
-  const qty = Number(itemEditing.itemQuantity);
-
-  const hasErrors =
-    itemEditing.images.some((img) => img.imageURL.trim().length === 0) ||
-    itemEditing.itemName.trim().length === 0 ||
-    isNaN(price) ||
-    price <= 0 ||
-    isNaN(qty) ||
-    qty <= 0;
 
   return (
     <div
@@ -137,23 +129,32 @@ export default function EditItemData({ onClose, item }) {
             {t("itemForm.imageLinks")}
           </label>
           {itemEditing.images.map((img, index) => (
-            <div key={index} className={styles.imageInputRow}>
-              <input
-                type="text"
-                placeholder={t("itemForm.imageN", { n: index + 1 })}
-                className={styles.input}
-                value={img.imageURL}
-                onChange={(e) => handleImageChange(index, e.target.value)}
+            <div key={index} className={styles.imageItem}>
+              <div className={styles.imageInputRow}>
+                <input
+                  type="text"
+                  placeholder={t("itemForm.imageN", { n: index + 1 })}
+                  className={styles.input}
+                  value={img.imageURL}
+                  onChange={(e) => handleImageChange(index, e.target.value)}
+                />
+                <ImageUploadButton
+                  onUploaded={(url) => handleImageChange(index, url)}
+                />
+                {itemEditing.images.length > 1 && (
+                  <button
+                    type="button"
+                    className={styles.removeImageBtn}
+                    onClick={() => handleRemoveImageField(index)}
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+              <ImagePreview
+                url={img.imageURL}
+                alt={t("itemForm.imageN", { n: index + 1 })}
               />
-              {itemEditing.images.length > 1 && (
-                <button
-                  type="button"
-                  className={styles.removeImageBtn}
-                  onClick={() => handleRemoveImageField(index)}
-                >
-                  ✕
-                </button>
-              )}
             </div>
           ))}
           <button
@@ -181,6 +182,7 @@ export default function EditItemData({ onClose, item }) {
           {t("itemForm.price")}
           <input
             type="number"
+            lang="en" // أرقام إنجليزية (0-9) حتى في العربية، مثل باقي الموقع
             placeholder={t("itemForm.newPricePlaceholder")}
             value={itemEditing.itemPrice}
             onChange={(e) => {
@@ -193,6 +195,7 @@ export default function EditItemData({ onClose, item }) {
           {t("itemForm.quantity")}
           <input
             type="number"
+            lang="en" // أرقام إنجليزية (0-9) حتى في العربية
             placeholder={t("itemForm.quantityPlaceholder")}
             value={itemEditing.itemQuantity}
             onChange={(e) => {
@@ -208,7 +211,7 @@ export default function EditItemData({ onClose, item }) {
           <button
             type="submit"
             className="btn-global btn-success"
-            disabled={hasErrors}
+            disabled={isInvalid}
           >
             {t("itemForm.save")}
           </button>

@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import styles from "./SuperAdminManagement.module.css";
-import { useAdminStore } from "../../context/useAdminStore";
-import { useAuthStore } from "../../context/useAuthStore";
+import { useAdminStore } from "../../store/useAdminStore";
+import { useAuthStore } from "../../store/useAuthStore";
 import { useNavigate } from "react-router-dom";
-import { confirmDialog } from "../../context/useConfirmStore";
+import { confirmDialog } from "../../store/useConfirmStore";
 import { getDateLocale } from "../../i18n";
 
-export const SuperAdminManagement = () => {
+export default function SuperAdminManagement() {
   const { t } = useTranslation();
   const adminsData = useAdminStore((state) => state.adminsData);
   const getAdminsData = useAdminStore((state) => state.getAdminsData);
@@ -130,4 +130,4 @@ export const SuperAdminManagement = () => {
       </div>
     </div>
   );
-};
+}

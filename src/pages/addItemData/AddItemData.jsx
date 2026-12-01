@@ -4,13 +4,17 @@ import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useContext } from "react";
+import { validateItem, hasErrors } from "../../validation/itemValidation";
 import { ItemContext } from "../../context/ItemContext";
-import { useAuthStore } from "../../context/useAuthStore";
-import { useAdminStore } from "../../context/useAdminStore";
-import { confirmDialog } from "../../context/useConfirmStore";
+import ImageUploadButton from "../../components/imageUploadButton/ImageUploadButton";
+import ImagePreview from "../../components/imagePreview/ImagePreview";
+import { useAuthStore } from "../../store/useAuthStore";
+import { useAdminStore } from "../../store/useAdminStore";
+import { confirmDialog } from "../../store/useConfirmStore";
 
 import { cleanUrl } from "../../utils/urlHelpers";
 import { MAX_IMAGES_PER_ITEM } from "../../utils/constants";
+
 export default function AddItemData() {
   const { t } = useTranslation();
   const { setItemsData } = useContext(ItemContext);
@@ -26,7 +30,8 @@ export default function AddItemData() {
   });
 
   /*<----STATES----> */
-
+  const errors = validateItem(formInputData);
+  const isInvalid = hasErrors(errors);
   /*----handleFunction---- */
 
   function handleAddImageField() {
@@ -72,10 +77,8 @@ export default function AddItemData() {
       .map((img) => ({ imageURL: cleanUrl(img.imageURL) }))
       .filter((img) => img.imageURL.length > 0);
 
-    if (cleanedImages.length === 0) {
-      toast.error(t("itemForm.atLeastOneImage"));
-      return;
-    }
+    // حماية إضافية: الزر معطّل أصلاً، بس احتياطاً
+    if (isInvalid) return;
 
     const finalData = {
       ...formInputData,
@@ -115,23 +118,33 @@ export default function AddItemData() {
             {t("itemForm.imageLinks")}
           </label>
           {formInputData.images.map((img, index) => (
-            <div key={index} className={styles.imageInputRow}>
-              <input
-                type="text"
-                placeholder={t("itemForm.imageN", { n: index + 1 })}
-                className={styles.input}
-                value={img.imageURL}
-                onChange={(e) => handleImageChange(index, e.target.value)}
+            <div key={index} className={styles.imageItem}>
+              <div className={styles.imageInputRow}>
+                <input
+                  type="text"
+                  placeholder={t("itemForm.imageN", { n: index + 1 })}
+                  className={styles.input}
+                  value={img.imageURL}
+                  onChange={(e) => handleImageChange(index, e.target.value)}
+                />
+                <ImageUploadButton
+                  onUploaded={(url) => handleImageChange(index, url)}
+                />
+
+                {formInputData.images.length > 1 && (
+                  <button
+                    type="button"
+                    className={styles.removeImageBtn}
+                    onClick={() => handleRemoveImageField(index)}
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+              <ImagePreview
+                url={img.imageURL}
+                alt={t("itemForm.imageN", { n: index + 1 })}
               />
-              {formInputData.images.length > 1 && (
-                <button
-                  type="button"
-                  className={styles.removeImageBtn}
-                  onClick={() => handleRemoveImageField(index)}
-                >
-                  ✕
-                </button>
-              )}
             </div>
           ))}
           <button
@@ -179,7 +192,7 @@ export default function AddItemData() {
             type="number"
             required
             placeholder={t("itemForm.quantityPlaceholder")}
-            step="any"
+            step="1"
             className={styles.input}
             value={formInputData.itemQuantity}
             onChange={(e) => {
@@ -192,10 +205,7 @@ export default function AddItemData() {
         <button
           type="submit"
           className={styles.buttonSendItemData}
-          disabled={
-            formInputData.itemName.trim().length === 0 ||
-            !formInputData.itemPrice
-          }
+          disabled={isInvalid}
         >
           {t("itemForm.add")}
         </button>

@@ -101,3 +101,29 @@ There is **no login and no token**. The browser keeps a small list of the custom
 4. **Save number** asks first with the confirm dialog, then `saveStoreWhatsApp()` sends `PUT /api/store-settings`.
 
 > Customers send their confirmation codes to this number, so make sure WhatsApp works on it.
+
+---
+
+## 🖼️ Product Images (add / edit product)
+
+The add page (`pages/addItemData/AddItemData.jsx`) and the edit window (`components/editItemData/EditItemData.jsx`) work the same way. Each image is a row: `[ link field ] [📤] [✕]`, with the image **under** it.
+
+**📤 Upload from the device** (`components/imageUploadButton/ImageUploadButton.jsx`):
+
+1. The admin picks a photo. Only JPG, PNG and WEBP, up to 5MB (`ALLOWED_TYPES`, `MAX_SIZE` in `utils/constants.js`), or a message shows and nothing is uploaded.
+2. `uploadImage()` (`utils/uploadImage.js`) asks the backend for a signature with `getSignature()` (`store/useUploadStore.js`, `GET /api/upload/signature`, admin token).
+3. It sends the photo **straight to Cloudinary** with that signature. The Cloudinary secret is only on the server.
+4. The Cloudinary link (`secure_url`) fills the field by itself. The button shows a spinner while uploading.
+5. **Save / Add** sends the product with the links, as before. Pasting a link by hand still works.
+
+Errors show as a message: wrong type, too big, the server's own message (for example an expired login), or "Upload failed".
+
+**The image under the link** (`components/imagePreview/ImagePreview.jsx`):
+
+- Empty field, or not an `http(s)` link yet → nothing shows.
+- A link → the whole image (not cut), 180px high (150px on a phone). Click it to open it full size in a new tab.
+- The image does not load → a red line "The image did not load. Check the link". Fixing the link tries again.
+
+**Form checks** (`validation/itemValidation.js`): name 2–100 characters; price and quantity are numbers `0` or more (price up to 2 decimals, quantity a whole number), like the backend; 1–6 images, each starting with `http://` or `https://`. While something is wrong, the save button stays disabled. In the edit window, the price and quantity boxes use `0-9` digits even in Arabic (`lang="en"`).
+
+> Backend side: [Image Upload (Cloudinary)](https://github.com/kailuatalahmeh-max/ecommerce-api/blob/main/docs/api.md#-image-upload-cloudinary).

@@ -1,6 +1,8 @@
 // صورة بديلة للمنتج بدون صور. ملف داخل المشروع (public/)، لا يعتمد على موقع خارجي
 export const PLACEHOLDER_IMAGE = "/placeholder-image.svg";
 export const MAX_IMAGES_PER_ITEM = 6;
+export const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+export const MAX_SIZE = 5 * 1024 * 1024; // 5MB
 
 // نفس القائمة في صفحة الشراء وصفحة "طلباتي" (ويجب أن تطابق COUNTRY_CODES في الـ backend)
 // labelKey = مفتاح الترجمة في src/i18n (countries.*)
@@ -8,6 +10,19 @@ export const COUNTRY_CODES = [
   { value: "+970", labelKey: "countries.palestine" },
   { value: "+972", labelKey: "countries.israel" },
 ];
+
+
+
+export const ITEM_LIMITS = {
+  NAME_MIN: 2,
+  NAME_MAX: 100,
+
+  MAX_NAME_LENGTH: 100,
+  MAX_URL_LENGTH: 500,
+  MAX_PRICE: 1_000_000,
+  MAX_QUANTITY: 100_000,
+  MAX_IMAGES_PER_ITEM: 6,
+};
 
 // نفس قيم REGIONS في الـ backend؛ الأسماء في src/i18n (regions.*)
 export const REGIONS = [

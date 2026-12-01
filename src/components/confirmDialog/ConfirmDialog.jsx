@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useConfirmStore, answerConfirm } from "../../context/useConfirmStore";
+import { useConfirmStore, answerConfirm } from "../../store/useConfirmStore";
 import styles from "./ConfirmDialog.module.css";
 
 const ICONS = {

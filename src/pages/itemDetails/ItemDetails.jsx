@@ -1,17 +1,17 @@
-import styles from "./ViewItemDetails.module.css";
+import styles from "./ItemDetails.module.css";
 import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import { ItemContext } from "../../context/ItemContext";
-import { useCartStore } from "../../context/useCartStore";
+import { useCartStore } from "../../store/useCartStore";
 import CompleteOrder from "../../components/completeOrder/CompleteOrder";
 
 import { getAllImageUrls } from "../../utils/getFirstImageUrl";
 import { formatPrice } from "../../utils/formatPrice";
 
 
-export default function ViewItemDetails() {
+export default function ItemDetails() {
   const { t } = useTranslation();
   const { id } = useParams();
   const { itemsData } = useContext(ItemContext);

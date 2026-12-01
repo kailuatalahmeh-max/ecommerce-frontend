@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useAdminStore } from "../../context/useAdminStore";
+import { useAdminStore } from "../../store/useAdminStore";
 import styles from "./AdminAnalytics.module.css";
 import Loading from "../../components/loading/Loading";
 import { formatPrice } from "../../utils/formatPrice";

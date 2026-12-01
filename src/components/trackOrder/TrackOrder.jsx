@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import styles from "./TrackOrder.module.css";
-import { useOrderStore } from "../../context/useOrderStore";
+import { useOrderStore } from "../../store/useOrderStore";
 import { COUNTRY_CODES } from "../../utils/constants";
 import { getDateLocale } from "../../i18n";
 import { formatPrice } from "../../utils/formatPrice";

@@ -15,6 +15,7 @@ Main features:
 - Direct purchase and cart purchase, with order confirmation on WhatsApp.
 - "My orders" page: the orders saved on this device, always with fresh data (by confirmation code + phone, no login).
 - Admin dashboard: products, orders, admin accounts, and analytics.
+- Product images: upload from the device to **Cloudinary** (📤), or paste a link. Each image shows under its link.
 - Pages protected by role (`admin`, `moderator`, `super_admin`).
 - Two languages: **Arabic** (default, right-to-left) and **English** (left-to-right), with a switch button on every page.
 
@@ -47,26 +48,30 @@ frontend/
 ├── src/
 │   ├── App.jsx               # All page routes
 │   ├── main.jsx              # Entry point
-│   ├── components/           # Reusable parts (cart, item list, track order, back button, confirm dialog, language switcher, WhatsApp confirm...)
-│   ├── context/              # Zustand stores and React context
+│   ├── components/           # Reusable parts (cart, item list, track order, back button, confirm dialog, language switcher, WhatsApp confirm, image upload button, image preview...)
+│   ├── context/              # React context (ItemContext.jsx)
 │   ├── i18n/                 # Translations: index.js (setup), ar.json, en.json
 │   ├── pages/                # One folder per page
 │   ├── routes/
 │   │   └── ProtectedRoute.jsx  # Blocks pages if the role is not allowed
-│   └── utils/                # Helpers (axiosAdmin, constants, formatPrice, savedOrders, URL helpers)
+│   ├── store/                # Zustand stores
+│   ├── utils/                # Helpers (axiosAdmin, constants, formatPrice, savedOrders, URL helpers, uploadImage)
+│   └── validation/           # itemValidation.js: product form checks (name, price, quantity, images)
 └── vercel.json               # Sends all paths to index.html (for React Router)
 ```
 
-### Stores (`src/context/`)
+### Context and stores
 
 | File               | Content                                                      |
 | ------------------ | ------------------------------------------------------------ |
-| `ItemContext.jsx`  | Gets the product list                                        |
+| `context/ItemContext.jsx` | React context: gets the product list                  |
+| **`store/`** (Zustand) |                                                          |
 | `useCartStore.js`  | Cart: create `guestId`, add, remove, change quantity         |
 | `useOrderStore.js` | Purchases, tracking one order (`trackOrder`), the saved orders (`fetchSavedOrders`, remove, clear all), cancel (`cancelOrder`) |
 | `useAuthStore.js`  | Admin login state (token, role, admin ID)                    |
 | `useAdminStore.js` | Admin actions: products, orders (and manual confirm), admins, analytics, store settings (`getStoreSettings`, `saveStoreWhatsApp`) |
 | `useConfirmStore.js` | `confirmDialog()`: the site's confirm popup (instead of `window.confirm`) |
+| `useUploadStore.js` | `getSignature()`: gets a Cloudinary upload signature from the backend (admin token) |
 
 ---
 
@@ -172,7 +177,7 @@ Full details are in the [backend README](https://github.com/kailuatalahmeh-max/e
 
 | Topic | What is inside |
 | ----- | -------------- |
-| [🔄 How it works](docs/flows.md) | Admin login, guest cart, WhatsApp confirm, track an order, "My orders", cancel, store settings page |
+| [🔄 How it works](docs/flows.md) | Admin login, guest cart, WhatsApp confirm, track an order, "My orders", cancel, store settings page, product images (upload) |
 | [🌐 Languages and prices](docs/i18n.md) | Arabic / English (i18n) and the price format |
 
 ---

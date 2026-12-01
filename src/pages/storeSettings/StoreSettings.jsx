@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import styles from "./StoreSettings.module.css";
-import { useAdminStore } from "../../context/useAdminStore";
+import { useAdminStore } from "../../store/useAdminStore";
 import Loading from "../../components/loading/Loading";
 import { COUNTRY_CODES } from "../../utils/constants";
 import { getDateLocale } from "../../i18n";

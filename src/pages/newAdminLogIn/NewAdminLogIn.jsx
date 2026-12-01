@@ -5,7 +5,7 @@ import axios from "axios";
 import { useTranslation } from "react-i18next";
 
 import { useNavigate } from "react-router-dom";
-import { useAuthStore } from "../../context/useAuthStore";
+import { useAuthStore } from "../../store/useAuthStore";
 
 export default function NewAdminLogIn() {
   const { t } = useTranslation();

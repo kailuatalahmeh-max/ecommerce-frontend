@@ -2,7 +2,7 @@ import styles from "./Cart.module.css";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatPrice } from "../../utils/formatPrice";
-import { useCartStore } from "../../context/useCartStore";
+import { useCartStore } from "../../store/useCartStore";
 
 import CompleteOrder from "../completeOrder/CompleteOrder";
 import Portal from "../Portal/Portal";
