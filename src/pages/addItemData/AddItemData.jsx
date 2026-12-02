@@ -12,8 +12,9 @@ import { useAuthStore } from "../../store/useAuthStore";
 import { useAdminStore } from "../../store/useAdminStore";
 import { confirmDialog } from "../../store/useConfirmStore";
 
+import { useItemImages } from "../../hooks/useItemImages";
+
 import { cleanUrl } from "../../utils/urlHelpers";
-import { MAX_IMAGES_PER_ITEM } from "../../utils/constants";
 
 export default function AddItemData() {
   const { t } = useTranslation();
@@ -30,37 +31,14 @@ export default function AddItemData() {
   });
 
   /*<----STATES----> */
+
   const errors = validateItem(formInputData);
   const isInvalid = hasErrors(errors);
+
+  const { handleAddImageField, handleRemoveImageField, handleImageChange } =
+    useItemImages(formInputData, setFormInputData);
+
   /*----handleFunction---- */
-
-  function handleAddImageField() {
-    if (formInputData.images.length >= MAX_IMAGES_PER_ITEM) {
-      toast.error(t("itemForm.maxImages", { count: MAX_IMAGES_PER_ITEM }));
-      return;
-    }
-    setFormInputData((prev) => ({
-      ...prev,
-      images: [...prev.images, { imageURL: "" }],
-    }));
-  }
-
-  function handleRemoveImageField(index) {
-    setFormInputData((prev) => {
-      const updatedImages = prev.images.filter((_, i) => i !== index);
-      return { ...prev, images: updatedImages };
-    });
-  }
-
-  function handleImageChange(index, value) {
-    const cleaned = cleanUrl(value);
-    setFormInputData((prev) => {
-      const updatedImages = prev.images.map((img, i) =>
-        i === index ? { ...img, imageURL: cleaned } : img,
-      );
-      return { ...prev, images: updatedImages };
-    });
-  }
 
   function handleSubmit(e) {
     e.preventDefault();

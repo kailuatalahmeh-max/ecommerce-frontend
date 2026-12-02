@@ -50,6 +50,7 @@ frontend/
 │   ├── main.jsx              # Entry point
 │   ├── components/           # Reusable parts (cart, item list, track order, back button, confirm dialog, language switcher, WhatsApp confirm, image upload button, image preview...)
 │   ├── context/              # React context (ItemContext.jsx)
+│   ├── hooks/                # Custom hooks (useItemImages.js: add / remove / change the image fields in the add and edit forms)
 │   ├── i18n/                 # Translations: index.js (setup), ar.json, en.json
 │   ├── pages/                # One folder per page
 │   ├── routes/

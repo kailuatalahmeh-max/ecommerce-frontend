@@ -106,7 +106,7 @@
 
 ## 🖼️ صور المنتج (إضافة / تعديل منتج)
 
-صفحة الإضافة (`pages/addItemData/AddItemData.jsx`) ونافذة التعديل (`components/editItemData/EditItemData.jsx`) تعملان بنفس الطريقة. كل صورة سطر: `[ حقل الرابط ] [📤] [✕]`، والصورة **تحته**.
+صفحة الإضافة (`pages/addItemData/AddItemData.jsx`) ونافذة التعديل (`components/editItemData/EditItemData.jsx`) تعملان بنفس الطريقة: كلاهما يستخدم الـ hook `hooks/useItemImages.js` (إضافة حقل، حتى 6؛ حذف حقل؛ تغيير رابط، يُنظَّف بـ `cleanUrl`). كل صورة سطر: `[ حقل الرابط ] [📤] [✕]`، والصورة **تحته**.
 
 **📤 الرفع من الجهاز** (`components/imageUploadButton/ImageUploadButton.jsx`):
 

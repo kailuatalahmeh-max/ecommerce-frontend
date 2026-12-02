@@ -106,7 +106,7 @@ There is **no login and no token**. The browser keeps a small list of the custom
 
 ## 🖼️ Product Images (add / edit product)
 
-The add page (`pages/addItemData/AddItemData.jsx`) and the edit window (`components/editItemData/EditItemData.jsx`) work the same way. Each image is a row: `[ link field ] [📤] [✕]`, with the image **under** it.
+The add page (`pages/addItemData/AddItemData.jsx`) and the edit window (`components/editItemData/EditItemData.jsx`) work the same way: both use the hook `hooks/useItemImages.js` (add a field, up to 6; remove a field; change a link, cleaned with `cleanUrl`). Each image is a row: `[ link field ] [📤] [✕]`, with the image **under** it.
 
 **📤 Upload from the device** (`components/imageUploadButton/ImageUploadButton.jsx`):
 

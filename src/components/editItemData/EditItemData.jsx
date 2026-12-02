@@ -10,8 +10,9 @@ import { ItemContext } from "../../context/ItemContext";
 import ImageUploadButton from "../imageUploadButton/ImageUploadButton";
 import ImagePreview from "../imagePreview/ImagePreview";
 
+import { useItemImages } from "../../hooks/useItemImages";
+
 import { cleanUrl } from "../../utils/urlHelpers";
-import { MAX_IMAGES_PER_ITEM } from "../../utils/constants";
 
 export default function EditItemData({ onClose, item }) {
   const { t } = useTranslation();
@@ -37,36 +38,11 @@ export default function EditItemData({ onClose, item }) {
 
   // بناء الحالة من العنصر القادم
   const [itemEditing, setItemEditing] = useState(() => getInitialState(item));
+  const { handleAddImageField, handleRemoveImageField, handleImageChange } =
+    useItemImages(itemEditing, setItemEditing);
+
   const errors = validateItem(itemEditing);
   const isInvalid = hasErrors(errors);
-
-  function handleAddImageField() {
-    if (itemEditing.images.length >= MAX_IMAGES_PER_ITEM) {
-      toast.error(t("itemForm.maxImages", { count: MAX_IMAGES_PER_ITEM }));
-      return;
-    }
-    setItemEditing((prev) => ({
-      ...prev,
-      images: [...prev.images, { imageURL: "" }],
-    }));
-  }
-
-  function handleRemoveImageField(index) {
-    setItemEditing((prev) => {
-      const updatedImages = prev.images.filter((_, i) => i !== index);
-      return { ...prev, images: updatedImages };
-    });
-  }
-
-  function handleImageChange(index, value) {
-    const cleaned = cleanUrl(value);
-    setItemEditing((prev) => {
-      const updatedImages = prev.images.map((img, i) =>
-        i === index ? { ...img, imageURL: cleaned } : img,
-      );
-      return { ...prev, images: updatedImages };
-    });
-  }
 
   function handleSubmit(e) {
     e.preventDefault();
