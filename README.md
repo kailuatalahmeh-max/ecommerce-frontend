@@ -23,6 +23,28 @@ Main features:
 
 ---
 
+## 📸 Screenshots
+
+![Home page](docs/images/home.png)
+
+| Product page | Cart |
+| :---: | :---: |
+| <img src="docs/images/product.png" alt="Product page" width="100%"> | <img src="docs/images/cart.png" alt="Cart" width="100%"> |
+| **Checkout (order summary)** | **WhatsApp confirm** |
+| <img src="docs/images/checkout.png" alt="Checkout with order summary" width="100%"> | <img src="docs/images/whatsapp-confirm.png" alt="WhatsApp confirm code" width="100%"> |
+| **My orders** | **Add product (Cloudinary upload)** |
+| <img src="docs/images/my-orders.png" alt="My orders" width="100%"> | <img src="docs/images/add-product-upload.png" alt="Add product with image upload" width="100%"> |
+
+**Admin: products**
+
+![Admin products dashboard](docs/images/admin-products.png)
+
+**Admin: orders management**
+
+![Admin orders management](docs/images/admin-orders.png)
+
+---
+
 ## 🧰 Tech Stack
 
 | Technology           | Used for                                  |
@@ -45,7 +67,7 @@ Main features:
 ```text
 frontend/
 ├── .env.example              # Example env variables (copy it to .env.development)
-├── docs/                     # Detailed docs (English), docs/ar/ (Arabic)
+├── docs/                     # Detailed docs (English), docs/ar/ (Arabic), docs/images/ (screenshots)
 ├── public/                   # Static files (favicon, maintenance page, placeholder-image.svg)
 ├── src/
 │   ├── App.jsx               # All page routes

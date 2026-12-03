@@ -124,6 +124,6 @@ Errors show as a message: wrong type, too big, the server's own message (for exa
 - A link → the whole image (not cut), 180px high (150px on a phone). Click it to open it full size in a new tab.
 - The image does not load → a red line "The image did not load. Check the link". Fixing the link tries again.
 
-**Form checks** (`validation/itemValidation.js`): name 2–100 characters; price and quantity are numbers `0` or more (price up to 2 decimals, quantity a whole number), like the backend; 1–6 images, each starting with `http://` or `https://`. While something is wrong, the save button stays disabled. In the edit window, the price and quantity boxes use `0-9` digits even in Arabic (`lang="en"`).
+**Form checks** (`validation/itemValidation.js`): name 2–100 characters; price and quantity are numbers `0` or more (price up to 2 decimals, quantity a whole number), like the backend; 1–6 images, each starting with `http://` or `https://`. While something is wrong, the save button stays disabled. The price and quantity boxes (add page and edit window), and the quantity box on the product page, use `0-9` digits even in Arabic (`lang="en"`).
 
 > Backend side: [Image Upload (Cloudinary)](https://github.com/kailuatalahmeh-max/ecommerce-api/blob/main/docs/api.md#-image-upload-cloudinary).

@@ -23,6 +23,28 @@
 
 ---
 
+## 📸 صور من الموقع
+
+![الصفحة الرئيسية](docs/images/home.png)
+
+| صفحة المنتج | السلة |
+| :---: | :---: |
+| <img src="docs/images/product.png" alt="صفحة المنتج" width="100%"> | <img src="docs/images/cart.png" alt="السلة" width="100%"> |
+| **إتمام الطلب (ملخص الطلب)** | **تأكيد واتساب** |
+| <img src="docs/images/checkout.png" alt="إتمام الطلب مع ملخص الطلب" width="100%"> | <img src="docs/images/whatsapp-confirm.png" alt="رمز تأكيد واتساب" width="100%"> |
+| **طلباتي** | **إضافة منتج (رفع إلى Cloudinary)** |
+| <img src="docs/images/my-orders.png" alt="طلباتي" width="100%"> | <img src="docs/images/add-product-upload.png" alt="إضافة منتج مع رفع صورة" width="100%"> |
+
+**الأدمن: المنتجات**
+
+![لوحة منتجات الأدمن](docs/images/admin-products.png)
+
+**الأدمن: إدارة الطلبات**
+
+![إدارة الطلبات](docs/images/admin-orders.png)
+
+---
+
 ## 🧰 التقنيات المستخدمة
 
 | التقنية              | الاستخدام                                  |
@@ -45,7 +67,7 @@
 ```text
 frontend/
 ├── .env.example              # مثال لمتغيرات البيئة (انسخه إلى .env.development)
-├── docs/                     # التوثيق المفصّل (إنجليزي)، docs/ar/ (عربي)
+├── docs/                     # التوثيق المفصّل (إنجليزي)، docs/ar/ (عربي)، docs/images/ (صور الموقع)
 ├── public/                   # ملفات ثابتة (الأيقونة، صفحة الصيانة، placeholder-image.svg)
 ├── src/
 │   ├── App.jsx               # تعريف جميع الصفحات

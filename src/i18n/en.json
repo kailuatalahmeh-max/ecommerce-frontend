@@ -101,6 +101,9 @@
   },
   "checkout": {
     "title": "Complete Order",
+    "orderSummary": "Your order",
+    "piecesCount": "Pieces: {{count}}",
+    "qtyTimesPrice": "{{quantity}} × {{price}}",
     "fullName": "Your full name:",
     "fullNamePlaceholder": "First and last name",
     "phone": "Your phone number:",

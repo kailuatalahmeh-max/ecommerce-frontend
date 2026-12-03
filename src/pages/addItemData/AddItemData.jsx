@@ -152,6 +152,7 @@ export default function AddItemData() {
           {t("itemForm.price")}
           <input
             type="number"
+            lang="en" // أرقام إنجليزية (0-9) حتى في العربية
             required
             placeholder={t("itemForm.pricePlaceholder")}
             step="any"
@@ -168,6 +169,7 @@ export default function AddItemData() {
           {t("itemForm.quantity")}
           <input
             type="number"
+            lang="en" // أرقام إنجليزية (0-9) حتى في العربية
             required
             placeholder={t("itemForm.quantityPlaceholder")}
             step="1"

@@ -71,7 +71,15 @@ export default function ItemDetails() {
           itemId={thisItem._id}
           quantity={quantity}
           purchaseType={"direct"}
-          totalPrice={totalPrice}
+          items={[
+            {
+              id: thisItem._id,
+              name: thisItem.itemName,
+              image: imageUrls[0],
+              price: thisItem.itemPrice,
+              quantity: Number(quantity),
+            },
+          ]}
         ></CompleteOrder>
       )}
       <div className={`${styles.productCard} ${styles.imageRight}`}>
@@ -136,6 +144,7 @@ export default function ItemDetails() {
               </span>
               <input
                 type="number"
+                lang="en" // أرقام إنجليزية (0-9) حتى في العربية
                 min="1"
                 max={thisItem.itemQuantity}
                 required

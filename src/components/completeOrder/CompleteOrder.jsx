@@ -8,14 +8,17 @@ import { formatPrice } from "../../utils/formatPrice";
 import WhatsAppConfirm from "../whatsAppConfirm/WhatsAppConfirm";
 import { saveOrder } from "../../utils/savedOrders";
 
+// items: [{ id, name, image, price, quantity }] ← ملخص الطلب فوق الفورم
 export default function CompleteOrder({
   onClose,
   itemId,
   quantity,
   purchaseType,
-  totalPrice,
+  items = [],
 }) {
   const { t } = useTranslation();
+  const totalPrice = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  const piecesCount = items.reduce((sum, i) => sum + i.quantity, 0);
   const setDirectPurchaseData = useOrderStore(
     (state) => state.setDirectPurchaseData,
   );
@@ -115,6 +118,47 @@ export default function CompleteOrder({
         </button>
         <h2 className={styles.titleForm}>{t("checkout.title")}</h2>
         <hr className={styles.hr} />
+
+        {items.length > 0 && (
+          <section className={styles.orderInfo}>
+            <div className={styles.orderInfoHeader}>
+              <h3 className={styles.orderInfoTitle}>
+                {t("checkout.orderSummary")}
+              </h3>
+              <span className={styles.piecesCount}>
+                {t("checkout.piecesCount", { count: piecesCount })}
+              </span>
+            </div>
+            <ul className={styles.orderItems}>
+              {items.map((item) => (
+                <li key={item.id} className={styles.orderItem}>
+                  <img
+                    className={styles.orderItemImage}
+                    src={item.image}
+                    alt={item.name}
+                  />
+                  <div className={styles.orderItemText}>
+                    <p className={styles.orderItemName}>{item.name}</p>
+                    <p className={styles.orderItemQty}>
+                      {t("checkout.qtyTimesPrice", {
+                        quantity: item.quantity,
+                        price: formatPrice(item.price),
+                      })}
+                    </p>
+                  </div>
+                  <strong className={styles.orderItemTotal}>
+                    {formatPrice(item.price * item.quantity)}
+                  </strong>
+                </li>
+              ))}
+            </ul>
+            <div className={styles.summaryBox}>
+              <span>{t("checkout.totalPrice")} </span>
+              <strong>{formatPrice(totalPrice)}</strong>
+            </div>
+          </section>
+        )}
+
         <label className={styles.label}>
           {t("checkout.fullName")}
           <input
@@ -186,13 +230,6 @@ export default function CompleteOrder({
             ))}
           </select>
         </label>
-
-        {totalPrice && (
-          <div className={styles.summaryBox}>
-            <span>{t("checkout.totalPrice")} </span>
-            <strong>{formatPrice(totalPrice)}</strong>
-          </div>
-        )}
 
         <hr className={styles.hr} />
         <button

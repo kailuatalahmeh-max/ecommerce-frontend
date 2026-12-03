@@ -222,6 +222,113 @@
   font-size: 1.1rem;
 }
 
+/* ===== ملخص الطلب (المنتجات) ===== */
+.orderInfo {
+  margin-bottom: 1.5rem;
+}
+
+.orderInfoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.orderInfoTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.piecesCount {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  white-space: nowrap;
+}
+
+.orderItems {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  /* سلة كبيرة: القائمة تتمرر بدل أن تدفع الفورم للأسفل */
+  max-height: 220px;
+  overflow-y: auto;
+  /* شريط تمرير غامق يناسب الصندوق (Firefox + Chrome الحديث) */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.5) transparent;
+}
+
+/* Safari والمتصفحات الأقدم */
+.orderItems::-webkit-scrollbar {
+  width: 6px;
+}
+
+.orderItems::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.orderItems::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.5);
+  border-radius: 999px;
+}
+
+.orderItems::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.8);
+}
+
+.orderItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+}
+
+.orderItemImage {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.orderItemText {
+  flex: 1;
+  min-width: 0;
+}
+
+.orderItemName {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  /* اسم طويل: سطر واحد مع ... */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.orderItemQty {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+}
+
+.orderItemTotal {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 
 
 /* ===== زر الإرسال ===== */
@@ -326,6 +433,16 @@
 
   .selectSection {
     padding: 0.75rem 0.4rem;
+  }
+
+  /* ملخص الطلب */
+  .orderItemImage {
+    width: 40px;
+    height: 40px;
+  }
+
+  .orderItems {
+    max-height: 180px;
   }
 
   /* ملخص السعر */

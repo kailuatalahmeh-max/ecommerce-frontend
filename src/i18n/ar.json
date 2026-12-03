@@ -101,6 +101,9 @@
   },
   "checkout": {
     "title": "إتمام الطلب",
+    "orderSummary": "طلبك",
+    "piecesCount": "عدد القطع: {{count}}",
+    "qtyTimesPrice": "{{quantity}} × {{price}}",
     "fullName": "الاسم الكامل:",
     "fullNamePlaceholder": "الاسم الأول واسم العائلة",
     "phone": "رقم الهاتف:",
