@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { useAdminStore } from "../../store/useAdminStore";
 import { getDateLocale } from "../../i18n";
 import { formatPrice } from "../../utils/formatPrice";
+import { ORDER_TRANSITIONS } from "../../utils/constants";
 
 const STATUSES = ["Pending", "Accepted", "Delivered", "Cancelled"];
 
@@ -155,7 +156,15 @@ export default function AdminOrders() {
                     }
                   >
                     {STATUSES.map((status) => (
-                      <option key={status} value={status}>
+                      <option
+                        key={status}
+                        value={status}
+                        // only the allowed next statuses can be picked (same rules as the backend)
+                        disabled={
+                          status !== order.status &&
+                          !(ORDER_TRANSITIONS[order.status] || []).includes(status)
+                        }
+                      >
                         {t(`status.${status}`)}
                       </option>
                     ))}

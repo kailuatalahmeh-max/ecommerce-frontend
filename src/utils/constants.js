@@ -13,6 +13,14 @@ export const COUNTRY_CODES = [
 
 
 
+// تغيير حالة الطلب المسموح (يجب أن يطابق TRANSITIONS في الـ backend: updateOrderStatus)
+export const ORDER_TRANSITIONS = {
+  Pending: ["Accepted", "Cancelled"],
+  Accepted: ["Delivered", "Cancelled"],
+  Delivered: ["Accepted"],
+  Cancelled: ["Pending", "Accepted"],
+};
+
 export const ITEM_LIMITS = {
   NAME_MIN: 2,
   NAME_MAX: 100,
