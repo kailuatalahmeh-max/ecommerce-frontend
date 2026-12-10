@@ -64,7 +64,7 @@ export default function Home() {
         <div className={styles.CentralMainContent}>
           <div className={styles.welcomeIcon}>
             <img
-              src="https://marketplace.canva.com/QIbKU/MAFf_gQIbKU/1/tl/canva-store-icon-template-MAFf_gQIbKU.png"
+              src="/favicon.svg"
               alt={t("home.storeIconAlt")}
             />
           </div>
