@@ -68,7 +68,7 @@
 frontend/
 ├── .env.example              # مثال لمتغيرات البيئة (انسخه إلى .env.development)
 ├── docs/                     # التوثيق المفصّل (إنجليزي)، docs/ar/ (عربي)، docs/images/ (صور الموقع)
-├── public/                   # ملفات ثابتة (الأيقونة، صفحة الصيانة، placeholder-image.svg)
+├── public/                   # ملفات ثابتة (الأيقونة، صفحة الصيانة، placeholder-image.svg، وog-image.jpg لمعاينة الرابط)
 ├── src/
 │   ├── App.jsx               # تعريف جميع الصفحات
 │   ├── main.jsx              # نقطة التشغيل

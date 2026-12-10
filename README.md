@@ -68,7 +68,7 @@ Main features:
 frontend/
 ├── .env.example              # Example env variables (copy it to .env.development)
 ├── docs/                     # Detailed docs (English), docs/ar/ (Arabic), docs/images/ (screenshots)
-├── public/                   # Static files (favicon, maintenance page, placeholder-image.svg)
+├── public/                   # Static files (favicon, maintenance page, placeholder-image.svg, og-image.jpg for link previews)
 ├── src/
 │   ├── App.jsx               # All page routes
 │   ├── main.jsx              # Entry point
